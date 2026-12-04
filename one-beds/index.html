@@ -3340,7 +3340,7 @@ body.v4 #welcome .wfilm{color:var(--ink)!important}
         <div><dt>Developer</dt><dd>21 Living</dd></div>
         <div><dt>Architect</dt><dd>Ollier Smurthwaite</dd></div>
       </dl>
-      <div class="kd-num"><p>Example one bed: <b>£189,000</b>, rent £1,250 pcm, 7.9% gross yield.</p><button class="b line sm" data-goto="returns">See the numbers</button></div>
+      <div class="kd-num"><p>Example one bed at a guide price of <b>£195,000</b>, rent £1,250 pcm, 7.7% gross yield.</p><button class="b line sm" data-goto="returns">See the numbers</button></div>
       <p class="kd-note">CGI is indicative and may change.</p>
     </div>
   </section>
@@ -3403,13 +3403,13 @@ const B={id:"ph",name:"The Print House",addr:"61 Wellington Street, Stockport SK
 const COMPLETION="September 2027";
 /* One block per apartment you're recommending (one to three). */
 const U=[
- {id:"p37",name:"Plot 37",floor:"4th floor (top)",bld:"Main building",type:"1 bed",area:432.5,price:189000,rent:1250,
+ {id:"p37",name:"Plot 37",floor:"4th floor (top)",bld:"Main building",type:"1 bed",area:432.5,price:195000,rent:1250,
   img:"var(--kitchen)",pos:"var(--pos37)",fa:"var(--fa37)",fb:"var(--fb37)",stand:"2.65m loft ceilings, a large roof window and views of the viaduct",
   line:"The top-floor loft in the main building: 2.65m ceilings, a large roof window and views out to Stockport's viaduct.",
   keys:["4th (top) floor of the main building","1 bed, 432.5 sq ft","2.65m ceilings: the top floor is the only one that has them","A large roof window that fills the living space with light","Views out to Stockport's Victorian viaduct from the top floor","Bedroom faces the internal residents' garden","Front door on the external gallery walkway"],
   quoteShort:"Top floor loft unit, the only floor that has 2.65m ceilings, and the window provides loads of light.",
   quote:"Top floor loft unit, only floor that has 2.65m ceilings and the window provides loads of light. Much better set up than the typical small true velux roof light windows you see in most units."},
- {id:"p38",name:"Plot 38",floor:"4th floor (top)",bld:"Main building",type:"1 bed",area:432.5,price:189000,rent:1250,
+ {id:"p38",name:"Plot 38",floor:"4th floor (top)",bld:"Main building",type:"1 bed",area:432.5,price:195000,rent:1250,
   img:"var(--front)",pos:"var(--front)",fa:"var(--fa38)",fb:"var(--fb38)",stand:"The same top floor loft, next door to Plot 37, closest to the lift",
   line:"The same top floor loft as Plot 37, right next door and the closest of the two to the lift and stairs.",
   keys:["4th (top) floor of the main building, next door to Plot 37","1 bed, 432.5 sq ft","2.65m ceilings: the top floor is the only one that has them","A large roof window that fills the living space with light","Closest of the two to the lift and stairs","Bedroom faces the internal residents' garden","Front door on the external gallery walkway"],
@@ -3417,10 +3417,11 @@ const U=[
   quote:"Plot 38 is the twin of Plot 37: same top floor, same 2.65m ceilings, same big roof window and the same price. It sits one door along, nearer the lift and stairs, and the layout is simply flipped. If you're buying two, these sit side by side."}
 ];
 const ONE=U.length===1;
+const GUIDE="Guide £190k to £195k";
 const SC_RATE=2.24; // £ per sq ft per year
 U.forEach(u=>{u.sc=u.area*SC_RATE/12;u.dep=u.price*.2;u.num=u.name.replace(/\D/g,"");u.ref=(u.num||"PH")+"-PRINT"});
 /* Worked example from the ROI breakdown: unit selection happens on the 3D video tour */
-const EXU={id:"ex",name:"the example one bed",type:"1 bed",area:432.5,price:189000,rent:1250};EXU.sc=EXU.area*SC_RATE/12;EXU.dep=EXU.price*.2;
+const EXU={id:"ex",name:"the example one bed",type:"1 bed",area:432.5,price:195000,rent:1250};EXU.sc=EXU.area*SC_RATE/12;EXU.dep=EXU.price*.2;
 const PAY={link:"https://square.link/u/6aLODXn2",total:3000,deposit:2500,admin:500,
  bank:[["Account name","Brik Studios Limited"],["Sort code","40-11-56"],["Account number","31090097"],["Bank","HSBC"],["Bank address","11 Bridge St, Warrington WA1 2EY"]]};
 const RENT=1250, LTV=.75, RATE=.04, MGMT=.10, LEGAL_EX=1341, LEGAL_COMP=559;
@@ -3486,7 +3487,7 @@ function shown(){let l=[...U];if(S.favOnly)l=l.filter(u=>S.react[u.id]==="like"|
 function sortTh(k,label,r){const d=S.sort.k===k?S.sort.d:"";return `<th class="${r?"r":""}" aria-sort="${d?d+"ending":"none"}"><button data-sort="${k}" ${d?`data-dir="${d}"`:""}>${label}</button></th>`}
 function row(u){return `<tr class="${isOff(u.id)?"off":""}">
  <td><button class="oname" data-office="${u.id}">${u.name}</button></td><td>${u.floor}</td><td>${u.type}</td>
- <td class="r">${sq(u.area)}</td><td class="r"><span class="price">${gbp(u.price)}</span></td>
+ <td class="r">${sq(u.area)}</td><td class="r"><span class="price">${GUIDE}</span></td>
  <td class="r">${gbp(u.sc)} pcm</td>
  <td><div class="acts">${reactBtns(u.id)}<button class="b line sm" data-office="${u.id}">View</button></div></td></tr>`}
 function tableView(){const l=shown();if(!l.length)return emptyState();
@@ -3732,7 +3733,7 @@ function rentChart(){const W=460,H=190,ys=[1,2,3,4,5].map(rentYear),mx=1600;
  return `<svg class="chart" viewBox="0 0 ${W} ${H+34}" role="img" aria-label="Rent by year: ${ys.map(v=>gbp(v)).join(", ")}">${ys.map((v,i)=>{const bw=58,x=20+i*(bw+30),h=(v-900)/(mx-900)*H,y=H-h;return `<rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="${i===0?"var(--forest)":"var(--khaki)"}"/><text class="lab" x="${x+bw/2}" y="${y-8}" text-anchor="middle">${gbp(v)}</text><text x="${x+bw/2}" y="${H+18}" text-anchor="middle">Year ${i+1}</text><text x="${x+bw/2}" y="${H+32}" text-anchor="middle">${pct(v*12/EX.price*100)}</text>`}).join("")}<line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="var(--ink)"/></svg>`}
 function capChart(){const n=S.yr,W=560,H=240,vals=[...Array(n+1)].map((_,y)=>y===0?EX.price:valueYear(y)),mx=Math.max(...vals)*1.06,mn=180000,X=i=>30+i*(W-60)/n,Y=v=>H-(v-mn)/(mx-mn)*H;
  const pts=vals.map((v,i)=>`${X(i)},${Y(v)}`).join(" ");
- return `<svg class="chart" viewBox="0 0 ${W} ${H+30}" role="img" aria-label="Value rising from £189,000 to ${gbp(vals[n])} by year ${n}"><polygon points="${X(0)},${H} ${pts} ${X(n)},${H}" fill="var(--forest)" opacity=".12"/><polyline points="${pts}" fill="none" stroke="var(--forest)" stroke-width="2.5"/>
+ return `<svg class="chart" viewBox="0 0 ${W} ${H+30}" role="img" aria-label="Value rising from £195,000 to ${gbp(vals[n])} by year ${n}"><polygon points="${X(0)},${H} ${pts} ${X(n)},${H}" fill="var(--forest)" opacity=".12"/><polyline points="${pts}" fill="none" stroke="var(--forest)" stroke-width="2.5"/>
   <line x1="${X(0)}" x2="${X(n)}" y1="${Y(EX.price)}" y2="${Y(EX.price)}" stroke="var(--muted)" stroke-dasharray="3 5"/><text x="${X(0)}" y="${Y(EX.price)+16}">Purchase price ${gbp(EX.price)}</text>
   <circle cx="${X(n)}" cy="${Y(vals[n])}" r="5" fill="var(--forest)"/><text class="lab" x="${X(n)}" y="${Y(vals[n])-12}" text-anchor="end">${gbp(vals[n])} by year ${n}</text>
   <line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="var(--ink)"/>${[0,Math.round(n/2),n].map(i=>`<text x="${X(i)}" y="${H+20}" text-anchor="middle">${i?"Year "+i:"Completion"}</text>`).join("")}</svg>`}
@@ -3781,7 +3782,7 @@ const WA_="https://wa.me/447772424372?text=",WAI=`<svg viewBox="0 0 24 24" class
 const TABS={brief:"The brief",overview:"Investment overview",building:"The building",heritage:"Heritage",location:"Location",stockport:"Why Stockport",data:"The data",returns:"Returns",units:"Choose your apartment",next:"Next steps"};
 const NEXT={overview:["returns","Look at the numbers"],building:["heritage","Next: the building's heritage"],heritage:["location","Next: the location"],location:["stockport","Next: why Stockport"],stockport:["data","Next: the data"],data:["returns","Look at the numbers"],returns:["units","Book your 3D video tour"],units:["next","How to reserve"]};
 function nextCta(id){const n=NEXT[id];if(!n)return"";return `<div class="nextcta"><div class="ncroof">${roofline()}</div><div class="nct"><span class="cap">Up next</span><b class="serif">${TABS[n[0]]}</b></div><button class="b solid" data-goto="${n[0]}">${n[1]} ${ARROW}</button></div>`}
-function longView(){return `<section class="sec lvsec"><div class="cap"><span>The long-term view</span><span>Example one bed at £189,000, from our return on investment breakdown</span></div><div class="fcast"><div class="cap">Future capital growth</div><h3 class="big-h">The North West is forecast to lead the UK.</h3><p class="muted" style="margin-bottom:20px">After Manchester's rise, renters and homeowners are being priced out, and the North West is primed for commuter-hub growth, just as Greater London saw. Sources: <a href="https://www.savills.co.uk/insight-and-opinion/savills-news/391268/savills-revises-uk-house-price-forecast-as-higher-mortgage-costs-hit-affordability" target="_blank" rel="noopener">Savills, five-year forecast revised June 2026</a>, <a href="https://www.upstix.com/advice-center/real-estate-market-manchester" target="_blank" rel="noopener">Upstix</a>.</p>
+function longView(){return `<section class="sec lvsec"><div class="cap"><span>The long-term view</span><span>Example one bed at a guide price of £195,000, from our return on investment breakdown</span></div><div class="fcast"><div class="cap">Future capital growth</div><h3 class="big-h">The North West is forecast to lead the UK.</h3><p class="muted" style="margin-bottom:20px">After Manchester's rise, renters and homeowners are being priced out, and the North West is primed for commuter-hub growth, just as Greater London saw. Sources: <a href="https://www.savills.co.uk/insight-and-opinion/savills-news/391268/savills-revises-uk-house-price-forecast-as-higher-mortgage-costs-hit-affordability" target="_blank" rel="noopener">Savills, five-year forecast revised June 2026</a>, <a href="https://www.upstix.com/advice-center/real-estate-market-manchester" target="_blank" rel="noopener">Upstix</a>.</p>
   <div class="tscroll"><table class="ftab"><thead><tr><th>Price growth forecast</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th><th>5 years to 2030</th></tr></thead><tbody>
    <tr class="hi"><td>North West</td><td>3.5%</td><td>6.5%</td><td>6.5%</td><td>6.5%</td><td>25.0%</td></tr><tr><td>UK</td><td>2.5%</td><td>5.0%</td><td>6.0%</td><td>6.0%</td><td>18.5%</td></tr><tr><td>London</td><td>1.0%</td><td>3.5%</td><td>5.0%</td><td>5.0%</td><td>10.6%</td></tr></tbody></table></div></div>
  <div class="tl2"><div class="tbox"><div class="cap">Rental growth</div><h4>Forecast at 4% a year</h4>${rentChart()}<p class="fine">Gross yield on ${gbp(EX.price)} rises from ${pct(rentYear(1)*12/EX.price*100)} in year 1 to ${pct(rentYear(5)*12/EX.price*100)} in year 5.</p></div>
@@ -3806,7 +3807,7 @@ const GROUPS=[["brief","The brief",["brief"]],["opportunity","The opportunity",[
 const GNEXT={opportunity:["intel","Location and intel","Next: the location and intel"],intel:["invest","Your investment","Next: the returns"]};
 const groupOf=id=>GROUPS.find(g=>g[2].includes(id))||GROUPS[0];
 const T={brief:BRIEF,overview:CH.overview,building:CH.building,heritage:CH.heritage,location:CH.location,stockport:CH.stockport,data:CH.data,
-  returns:()=>chh("06","Returns","Worked through on the example one bed at £189,000, with a 75% buy-to-let mortgage.")+caseBand(5)+returnsTab()+longView(),
+  returns:()=>chh("06","Returns","Worked through on an example one bed at a guide price of £195,000, with a 75% buy-to-let mortgage.")+caseBand(5)+returnsTab()+longView(),
   units:()=>chh("07","Choose your apartment","Live on a video call, on our 3D model of the finished building.")+EARLY+chooseTab(),
   next:()=>chh("08","Next steps","How to reserve, what happens next, and how it runs completely hands off after completion.")+caseBand(6)+nextTab()+howBlocks()+FAQ};
 const CONTACT=`<section class="sec"><div class="cap"><span>Keep in touch</span></div><div class="contact"><div class="pic" role="img" aria-label="James Dempsey"></div><div><h3 class="big-h" style="margin:0 0 14px">Have questions? I'll be glad to help.</h3>
@@ -3873,7 +3874,7 @@ function buildingPanel(){const p=$("#pBld"),exp=p.dataset.exp==="1";
    <div class="ptitle"><div class="cap">Apartments, completing September 2027</div><h2>${B.name}</h2><div class="addr">${B.addr}</div></div>
    <div class="sec"><div class="cap"><span>Selected for you</span><span>${U.length}</span></div>
     <table class="mini"><thead><tr><th>Apartment</th><th>Floor</th><th>Type</th><th class="r">Sq ft</th><th class="r">Price</th><th></th></tr></thead><tbody>
-    ${U.map(u=>`<tr class="${isOff(u.id)?"off":""}"><td><button class="oname" data-office="${u.id}">${u.name}</button></td><td>${u.floor}</td><td>${u.type}</td><td class="r">${sq(u.area)}</td><td class="r"><span class="price">${gbp(u.price)}</span></td><td><div class="acts">${reactBtns(u.id)}</div></td></tr>`).join("")}
+    ${U.map(u=>`<tr class="${isOff(u.id)?"off":""}"><td><button class="oname" data-office="${u.id}">${u.name}</button></td><td>${u.floor}</td><td>${u.type}</td><td class="r">${sq(u.area)}</td><td class="r"><span class="price">${GUIDE}</span></td><td><div class="acts">${reactBtns(u.id)}</div></td></tr>`).join("")}
     </tbody></table></div>
    <div class="sec"><div class="cap"><span>About the building</span></div>
     <p class="lead">A staple development in the Stockport Underbanks: beautifully designed apartments around a central residents' garden, in one of Greater Manchester's fastest-growing towns.</p>
@@ -3980,7 +3981,7 @@ function reserveDlg(id){const u=find(id);
       $("#sent").onclick=()=>done("bank transfer",`Thanks. We'll confirm ${u.name} is reserved as soon as your transfer with reference ${u.ref} arrives.`);
     }});
   box.addEventListener("click",async e=>{const c=e.target.closest("[data-copy]");if(!c)return;try{await navigator.clipboard.writeText(c.dataset.copy);c.textContent="Copied"}catch(err){c.textContent="Select to copy"}setTimeout(()=>c.textContent="Copy",1800)})}
-function chooseDlg(){if(ONE){reserveDlg(U[0].id);return}dialog(`${dh("Which apartment?")}<div class="bb" style="padding-bottom:26px"><div class="choose">${U.map(u=>`<button data-pick="${u.id}"><span class="cp" style="background-image:${u.img}"></span><span class="cx"><b>${u.name}</b><span>${u.floor}, ${u.type}</span><span class="pr">${gbp(u.price)}</span>${S.react[u.id]==="like"?'<em>Your favourite</em>':""}${S.req[u.id]?'<em>Reservation requested</em>':""}</span></button>`).join("")}</div></div>`,"Choose an apartment to reserve")}
+function chooseDlg(){if(ONE){reserveDlg(U[0].id);return}dialog(`${dh("Which apartment?")}<div class="bb" style="padding-bottom:26px"><div class="choose">${U.map(u=>`<button data-pick="${u.id}"><span class="cp" style="background-image:${u.img}"></span><span class="cx"><b>${u.name}</b><span>${u.floor}, ${u.type}</span><span class="pr">${GUIDE}</span>${S.react[u.id]==="like"?'<em>Your favourite</em>':""}${S.req[u.id]?'<em>Reservation requested</em>':""}</span></button>`).join("")}</div></div>`,"Choose an apartment to reserve")}
 function cancelDlg(id){const u=find(id);
   dialog(`${dh("Cancel this request?")}<div class="bb"><p style="margin:0;color:var(--muted)">James will be told you no longer want to reserve ${u.name}.</p></div>
   <div class="bf"><button class="b line" data-dclose>Keep request</button><button class="b solid" id="rCancel">Cancel request</button></div>`,"Cancel reservation request");
